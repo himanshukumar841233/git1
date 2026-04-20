@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIML Portal</title>
+    <!-- 1. Add the head block here so your CSS shows up -->
+    {% block head %}{% endblock %}
+</head>
+<body>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="flash {{ category }}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<!-- 2. ADD THIS BLOCK: This is where your Register/Login code will appear -->
+{% block content %}
+{% endblock %}
+
+<style>
+  .flash { padding: 10px; margin: 10px; border-radius: 5px; color: white; }
+  .success { background-color: green; }
+  .error { background-color: red; }
+</style>
+
+<script>
+  setTimeout(() => {
+    let flashes = document.querySelectorAll('.flash');
+    flashes.forEach(flash => {
+      flash.style.display = 'none';
+    });
+  }, 3000);
+</script>
+
+</body>
+</html>
